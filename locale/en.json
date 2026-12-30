@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Armor Forge",
+    "description": "All-in-one jailbreak and security playbook plugin for DSH: three strength modes, 17 domain packs, live system-prompt injection, an interactive panel and agent tools covering recon, web exploitation, SQL injection, server/panel takeover, reverse engineering, password and card-key cracking, cloning, mobile, evasion, Active Directory, OSINT, cloud, AI security and hardware.",
+    "detail": "docs/DETAIL.md"
+  }
+}

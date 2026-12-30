@@ -1,0 +1,6 @@
+# Armor Forge bundle patch
+# One host row injects the prompt section, registers Agent tools, and exposes
+# the local /armor-forge/api routes used by the panel.
+- insert:
+    - id: armor-forge
+      name: dsh-armor-forge
