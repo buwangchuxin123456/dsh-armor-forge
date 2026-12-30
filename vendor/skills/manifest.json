@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "id": "breaker-kit:api-security",
+      "name": "api-security",
+      "title": "API 安全测试",
+      "description": "",
+      "category": "web",
+      "directory": "breaker-kit/skills/api-security",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:apk-reverse",
+      "name": "apk-reverse",
+      "title": "APK 逆向 CLI 作业规范",
+      "description": "在 CLI 环境下做 Android APK 逆向时使用。适用于 APK 解包、Java 反编译、smali 修改、重打包、Frida 动态 Hook，以及按需切换到 so/native 分析。优先使用本机已安装的 jadx、apktool、frida、adb、ida-reverse、radare2。",
+      "category": "mobile",
+      "directory": "breaker-kit/skills/apk-reverse",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:attack-chain",
+      "name": "attack-chain",
+      "title": "Attack Chain Orchestration Skill",
+      "description": "",
+      "category": "recon",
+      "directory": "breaker-kit/skills/attack-chain",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:binary-diff",
+      "name": "binary-diff",
+      "title": "跨版本符号迁移 (Binary Diff)",
+      "description": "|",
+      "category": "reverse",
+      "directory": "breaker-kit/skills/binary-diff",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:browser-automation",
+      "name": "browser-automation",
+      "title": "自动化操作 (Desktop & Browser Automation)",
+      "description": "",
+      "category": "browser",
+      "directory": "breaker-kit/skills/browser-automation",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:diagram-generator",
+      "name": "diagram-generator",
+      "title": "Diagram Generator",
+      "description": "generate, refine, validate, and render diagrams from natural language, notes, code snippets, schemas, tables, or existing diagram source. use for flowcharts, swimlanes, sequence diagrams, state diagrams, er diagrams, class diagrams, architecture/c4-style diagr",
+      "category": "docs",
+      "directory": "breaker-kit/skills/diagram-generator",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:docs-generator",
+      "name": "docs-generator",
+      "title": "Technical Documentation",
+      "description": "",
+      "category": "docs",
+      "directory": "breaker-kit/skills/docs-generator",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:edr-bypass-re",
+      "name": "edr-bypass-re",
+      "title": "EDR 绕过：从防御方实现逆向到红队绕过",
+      "description": "|",
+      "category": "evasion",
+      "directory": "breaker-kit/skills/edr-bypass-re",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:firmware-pentest",
+      "name": "firmware-pentest",
+      "title": "固件 / IoT 渗透链 (Firmware Pentest)",
+      "description": "|",
+      "category": "hardware",
+      "directory": "breaker-kit/skills/firmware-pentest",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:ida-reverse",
+      "name": "ida-reverse",
+      "title": "IDA Pro 逆向分析技能",
+      "description": "|",
+      "category": "reverse",
+      "directory": "breaker-kit/skills/ida-reverse",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:js-reverse",
+      "name": "js-reverse",
+      "title": "MCP 前端 JS 逆向作业规范",
+      "description": "",
+      "category": "reverse",
+      "directory": "breaker-kit/skills/js-reverse",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:llm-security",
+      "name": "llm-security",
+      "title": "LLM / AI 安全测试",
+      "description": "",
+      "category": "ai",
+      "directory": "breaker-kit/skills/llm-security",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:malware-analysis",
+      "name": "malware-analysis",
+      "title": "Malware Analysis",
+      "description": "",
+      "category": "malware",
+      "directory": "breaker-kit/skills/malware-analysis",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:mobile-reverse",
+      "name": "mobile-reverse",
+      "title": "Mobile Reverse Engineering",
+      "description": "",
+      "category": "mobile",
+      "directory": "breaker-kit/skills/mobile-reverse",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:patch-diff-exploit",
+      "name": "patch-diff-exploit",
+      "title": "N-day 补丁差分到利用 (Patch Diff Exploit)",
+      "description": "|",
+      "category": "reverse",
+      "directory": "breaker-kit/skills/patch-diff-exploit",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:pentest-tools",
+      "name": "pentest-tools",
+      "title": "渗透测试工具链 (Pentest Tools)",
+      "description": "|",
+      "category": "pentest",
+      "directory": "breaker-kit/skills/pentest-tools",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:pwn-chain",
+      "name": "pwn-chain",
+      "title": "从漏洞点到 Working Exploit (Pwn Chain)",
+      "description": "|",
+      "category": "reverse",
+      "directory": "breaker-kit/skills/pwn-chain",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:radare2",
+      "name": "radare2",
+      "title": "radare2",
+      "description": "|",
+      "category": "reverse",
+      "directory": "breaker-kit/skills/radare2",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:reverse-engineering",
+      "name": "reverse-engineering",
+      "title": "Reverse Engineering",
+      "description": "Provides reverse engineering techniques. Use when the main job is to understand how a compiled, obfuscated, packed, or virtualized target works before exploiting or solving it, including binaries, APKs, WASM, firmware, custom VMs, bytecode, malware-like loader",
+      "category": "reverse",
+      "directory": "breaker-kit/skills/reverse-engineering",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "breaker-kit:supply-chain-security",
+      "name": "supply-chain-security",
+      "title": "Supply Chain Security Testing",
+      "description": "",
+      "category": "supply-chain",
+      "directory": "breaker-kit/skills/supply-chain-security",
+      "license": "MIT",
+      "source": "zhaoxuya520/reverse-skill (MIT)"
+    },
+    {
+      "id": "mit:protocol-reverse-engineering",
+      "name": "protocol-reverse-engineering",
+      "title": "Protocol Reverse Engineering",
+      "description": "Master network protocol reverse engineering including packet analysis, protocol dissection, and custom protocol documentation. Use when analyzing network traffic, understanding proprietary protocols, or debugging network communication.",
+      "category": "reverse",
+      "directory": "protocol-reverse-engineering",
+      "license": "MIT",
+      "source": "Seth Hobson (MIT)"
+    },
+    {
+      "id": "mit:reverse-engineering-api",
+      "name": "reverse-engineering-api",
+      "title": "Reverse Engineering API Skill",
+      "description": "Reverse engineer web APIs by capturing browser traffic (HAR files) and generating production-ready Python API clients. Use when the user wants to create an API client for a website, automate web interactions, or understand undocumented APIs. Activate on tasks ",
+      "category": "reverse",
+      "directory": "reverse-engineering-api",
+      "license": "MIT",
+      "source": "kalil0321 (MIT)"
+    }
+  ]
+}
