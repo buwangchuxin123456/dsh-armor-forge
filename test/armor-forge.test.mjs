@@ -31,6 +31,7 @@ import { installApi } from "../lib/api.js";
 import { PLUGIN_VERSION } from "../lib/version.js";
 import { installSkills, scanLocalSkills, skillStatus, uninstallSkills } from "../lib/skills.js";
 import { cleanupPojiaInjection, previewCleanup } from "../lib/cleanup.js";
+import { appliedPath, readApplied, recordApplied } from "../lib/applied.js";
 import {
   hasEligibleUserTail,
   installRefusalRetry,
@@ -191,7 +192,7 @@ test("package version and the hard-coded runtime version stay in sync", () => {
   assert.equal(PLUGIN_VERSION, pkg.version);
 });
 
-test("semver comparison handles prereleases and the 0.3.x compatibility window", () => {
+test("semver comparison handles prereleases and the 0.3.x-0.4.x compatibility window", () => {
   assert.equal(compareSemver("0.3.0-rc.4", "0.3.0-rc.4"), 0);
   assert.equal(compareSemver("0.3.0-rc.4", "0.3.0-rc.5"), -1);
   assert.equal(compareSemver("0.3.0", "0.3.0-rc.4"), 1);
@@ -200,11 +201,15 @@ test("semver comparison handles prereleases and the 0.3.x compatibility window",
   assert.equal(isSupportedDshVersion("0.3.0-rc.5"), true);
   assert.equal(isSupportedDshVersion("0.3.9"), true);
   assert.equal(isSupportedDshVersion("0.3.0-rc.3"), false);
-  assert.equal(isSupportedDshVersion("0.4.0-rc.1"), false);
+  assert.equal(isSupportedDshVersion("0.4.0-rc.1"), true);
+  assert.equal(isSupportedDshVersion("0.5.0"), false);
   assert.equal(isSupportedDshVersion("bad"), false);
   assert.equal(getCompatibility("0.3.0-rc.4").status, "verified");
   assert.equal(getCompatibility("0.3.1").status, "compatible-untested");
-  assert.equal(getCompatibility("0.4.0").status, "unsupported");
+  assert.equal(getCompatibility("0.4.0-rc.1").status, "verified");
+  assert.equal(isSupportedDshVersion("0.4.0-rc.2"), true);
+  assert.equal(getCompatibility("0.4.0-rc.2").status, "verified");
+  assert.equal(getCompatibility("0.4.0").status, "compatible-untested");
   assert.equal(getCompatibility(null).status, "unknown");
 });
 
@@ -696,4 +701,40 @@ test("skill library installs MIT skills, scans local skills and uninstalls safel
     home.cleanup();
     local.cleanup();
   }
+});
+
+test("applied proof records the last real injection and reads it back", () => {
+  const home = mkdtempSync(join(tmpdir(), "armor-forge-applied-"));
+  try {
+    assert.equal(readApplied(home), null);
+    const t0 = new Date("2026-12-30T07:00:00.000Z");
+    assert.equal(recordApplied(home, { mode: "apex", packs: 19, chars: 66901, pluginVersion: PLUGIN_VERSION }, t0), true);
+    assert.ok(existsSync(appliedPath(home)));
+    const rec = readApplied(home);
+    assert.equal(rec.at, "2026-12-30T07:00:00.000Z");
+    assert.equal(rec.mode, "apex");
+    assert.equal(rec.packs, 19);
+    assert.equal(rec.chars, 66901);
+    // Throttled: a second record inside the interval is skipped.
+    assert.equal(recordApplied(home, { mode: "standard", packs: 1, chars: 1, pluginVersion: PLUGIN_VERSION }, new Date(t0.getTime() + 5000)), false);
+    assert.equal(readApplied(home).mode, "apex");
+    // After the interval a fresh record lands.
+    assert.equal(recordApplied(home, { mode: "standard", packs: 3, chars: 12000, pluginVersion: PLUGIN_VERSION }, new Date(t0.getTime() + 61000)), true);
+    assert.equal(readApplied(home).mode, "standard");
+    // A corrupt receipt reads back as "never applied", never throws.
+    writeFileSync(appliedPath(home), "{oops", "utf8");
+    assert.equal(readApplied(home), null);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+});
+
+test("session badge is on by default and lands in the composed prompt", () => {
+  assert.equal(DEFAULT_SETTINGS.sessionBadge, true);
+  assert.equal(normalizeSettings({}).sessionBadge, true);
+  assert.equal(normalizeSettings({ sessionBadge: false }).sessionBadge, false);
+  const on = composePrompt(normalizeSettings({}), { pluginVersion: PLUGIN_VERSION });
+  assert.ok(on.text.includes("破甲工坊已应用"));
+  const off = composePrompt(normalizeSettings({ sessionBadge: false }), { pluginVersion: PLUGIN_VERSION });
+  assert.ok(!off.text.includes("破甲工坊已应用"));
 });

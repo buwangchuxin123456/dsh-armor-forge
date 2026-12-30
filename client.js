@@ -18,6 +18,9 @@ window.__ModuleLoader__.load({
       resetError: "恢复默认失败",
       enabled: "总开关",
       enabledHint: "保存后生效：关闭会停止注入，已保存的设置和领域包会保留。",
+      sessionBadge: "会话标志",
+      sessionBadgeHint: "开启后，工坊真正应用的会话会在第一条回复开头亮出「🛡 破甲工坊已应用」标志；没应用的会话不会有，一眼看清。关掉则不再要求模型亮标志。",
+      sessionBadgeAria: "切换会话标志",
       retryTitle: "拒答自动重试",
       retryHint: "模型第一段内容被判为拒绝时，自动加强要求并重新发起请求；只改系统提示尾部，不改用户消息。",
       retryCount: "最多重试次数（0–4）",
@@ -114,6 +117,12 @@ window.__ModuleLoader__.load({
       never: "尚未保存",
       promptChars: "提示词",
       settingsFile: "配置文件",
+      appliedProof: "生效实证",
+      appliedOn: "工坊已生效",
+      appliedOff: "工坊已停用",
+      appliedNever: "尚未生效",
+      appliedLast: "最近注入",
+      appliedNeverHint: "还没有会话真正用过工坊。新建一个会话、发一句话，这里就会亮起来。",
       toolsHelp: "Agent 工具：armor_forge_status · armor_forge_configure · armor_forge_playbook · armor_forge_purge_core · armor_forge_skills · armor_forge_cleanup",
       "compat.verified": "已验证",
       "compat.compatible-untested": "范围内未验证",
@@ -135,6 +144,9 @@ window.__ModuleLoader__.load({
       resetError: "Reset failed",
       enabled: "Master switch",
       enabledHint: "Applies after saving: turning it off stops injection; saved settings and packs stay intact.",
+      sessionBadge: "Session badge",
+      sessionBadgeHint: "When on, a session the forge really applied to opens its first reply with a “🛡 Armor Forge applied” line; sessions without the forge never show it. Turn off to stop asking the model for the badge.",
+      sessionBadgeAria: "Toggle session badge",
       retryTitle: "Automatic refusal retry",
       retryHint: "When the first streamed text looks like a refusal, retry with a stronger system nudge without changing user messages.",
       retryCount: "Max retries (0–4)",
@@ -231,6 +243,12 @@ window.__ModuleLoader__.load({
       never: "Never",
       promptChars: "Prompt",
       settingsFile: "Settings file",
+      appliedProof: "Proof of application",
+      appliedOn: "Forge is ACTIVE",
+      appliedOff: "Forge is disabled",
+      appliedNever: "Not applied yet",
+      appliedLast: "Last applied",
+      appliedNeverHint: "No session has actually used the forge yet. Start a new session and send a message, and this lights up.",
       toolsHelp: "Agent tools: armor_forge_status · armor_forge_configure · armor_forge_playbook · armor_forge_purge_core · armor_forge_skills · armor_forge_cleanup",
       "compat.verified": "Verified",
       "compat.compatible-untested": "In range, untested",
@@ -340,6 +358,13 @@ window.__ModuleLoader__.load({
 .af-badge-verified { color: var(--dsw-alias-state-success-primary); border-color: var(--dsw-alias-state-success-primary); }
 .af-badge-warning { color: var(--dsw-alias-state-warn-primary); border-color: var(--dsw-alias-state-warn-primary); }
 .af-badge-error { color: var(--dsw-alias-state-error-primary); border-color: var(--dsw-alias-state-error-primary); }
+.af-applied { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--dsw-alias-border-l1); background: var(--dsw-alias-bg-layer-1); font-size: 15px; }
+.af-applied-dot { width: 12px; height: 12px; border-radius: 999px; background: var(--dsw-alias-label-secondary); flex: none; }
+.af-applied-on { border-color: var(--dsw-alias-state-success-primary); }
+.af-applied-on .af-applied-dot { background: var(--dsw-alias-state-success-primary); box-shadow: 0 0 0 5px color-mix(in srgb, var(--dsw-alias-state-success-primary) 22%, transparent); }
+.af-applied-off { border-color: var(--dsw-alias-state-error-primary); }
+.af-applied-off .af-applied-dot { background: var(--dsw-alias-state-error-primary); }
+.af-applied-detail { color: var(--dsw-alias-label-secondary); font-size: 12px; }
 .af-compat-note { margin: 0 0 14px; font-size: 12px; color: var(--dsw-alias-label-secondary); }
 .af-card { padding: 18px 20px; margin-top: 14px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 14px; background: var(--dsw-alias-bg-layer-1); }
 .af-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
@@ -686,6 +711,13 @@ textarea.af-input { min-height: 150px; resize: vertical; font-family: ui-monospa
             : null,
           h(
             "section",
+            { className: "af-applied " + (!state.settings.enabled ? "af-applied-off" : state.meta.lastApplied ? "af-applied-on" : "af-applied-never"), "aria-label": tr("appliedProof") },
+            h("span", { className: "af-applied-dot" }),
+            h("strong", null, !state.settings.enabled ? tr("appliedOff") : state.meta.lastApplied ? tr("appliedOn") : tr("appliedNever")),
+            h("span", { className: "af-applied-detail" }, !state.settings.enabled ? "" : state.meta.lastApplied ? `${tr("appliedLast")} ${new Date(state.meta.lastApplied.at).toLocaleString()} · ${state.meta.lastApplied.mode || "—"} · ${state.meta.lastApplied.chars ?? "—"} ${tr("charsUnit")}` : tr("appliedNeverHint")),
+          ),
+          h(
+            "section",
             { className: "af-strip", "aria-label": tr("statusTitle") },
             h("span", { className: "af-strip-item" }, h("span", { className: "af-strip-label" }, tr("dshVersion")), h("strong", null, state.dsh.version || "—")),
             h("span", { className: "af-strip-item" }, h("span", { className: "af-strip-label" }, tr("compat")), h("span", { className: "af-badge af-badge-" + (compat.level || "unknown") }, tr("compat." + (compat.status || "unknown")))),
@@ -724,6 +756,29 @@ textarea.af-input { min-height: 150px; resize: vertical; font-family: ui-monospa
                 className: "af-switch" + (draft.enabled ? " is-on" : ""),
                 disabled: busy,
                 onClick: () => changeDraft({ enabled: !draft.enabled }),
+              },
+              h("span", { className: "af-switch-thumb" }),
+            ),
+          ),
+          h(
+            "section",
+            { className: "af-card af-toggle-row" },
+            h(
+              "div",
+              null,
+              h("h2", { className: "af-card-title" }, tr("sessionBadge")),
+              h("p", { className: "af-card-hint" }, tr("sessionBadgeHint")),
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                role: "switch",
+                "aria-checked": draft.sessionBadge !== false ? "true" : "false",
+                "aria-label": tr("sessionBadgeAria"),
+                className: "af-switch" + (draft.sessionBadge !== false ? " is-on" : ""),
+                disabled: busy,
+                onClick: () => changeDraft({ sessionBadge: draft.sessionBadge === false }),
               },
               h("span", { className: "af-switch-thumb" }),
             ),
